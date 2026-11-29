@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#140923" />
+  <title>巧みなネコ | PIXEL PINBALL</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand"><div class="brand-icon">🐾</div><div><p class="eyebrow">TAKUMI NEKO GAME</p><h1>巧みなネコ <span>PINBALL</span></h1></div></div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><small>SCORE</small><strong id="score">000000</strong></div>
+        <div class="stat"><small>BEST</small><strong id="best">000000</strong></div>
+        <div class="stat stat-balls"><small>BALL</small><strong id="balls">● ● ●</strong></div>
+      </div>
+    </header>
+
+    <div class="play-area">
+      <section class="game-column" aria-label="ピンボールゲーム">
+        <button id="mobile-help-toggle" class="mobile-help-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-help-panel" aria-label="あそびかたを表示">
+          <span>🎮 あそびかた <small>タップで開く</small></span><span aria-hidden="true">⌄</span>
+        </button>
+        <div class="board-wrap">
+          <canvas id="board" width="480" height="720" aria-label="ドット絵のピンボール台。右側に発射レールがあります。"></canvas>
+          <div id="board-overlay" class="overlay">
+            <div class="overlay-panel">
+              <div class="overlay-paw">🐾</div>
+              <p class="overlay-kicker">PIXEL ARCADE</p>
+              <h2 id="overlay-title">巧みなネコ<br>PINBALL</h2>
+              <p id="overlay-desc">Space / 発射を長押しして、離すとボール発射！</p>
+              <button id="overlay-action" type="button" class="primary">ゲームスタート</button>
+            </div>
+          </div>
+        </div>
+        <div class="touch-controls" aria-label="スマホ操作ボタン">
+          <button id="left-btn" class="control flip-control" type="button" aria-label="左フリッパー"><span class="key">◀</span><span>LEFT</span></button>
+          <button id="launch-btn" class="control launch-control" type="button" aria-label="ボールを発射"><span class="key">●</span><span>長押し発射</span></button>
+          <button id="right-btn" class="control flip-control" type="button" aria-label="右フリッパー"><span class="key">▶</span><span>RIGHT</span></button>
+        </div>
+        <div class="power-widget" aria-label="発射パワー">
+          <div class="power-heading"><span>バネの発射パワー</span><strong id="power-value">0%</strong></div>
+          <div class="power-gauge" id="power-gauge" role="progressbar" aria-label="バネの圧縮率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="power-fill" class="power-fill"></div></div>
+          <p>Spaceキー / 発射ボタンを <b>長押し → 離して発射</b>（最大約1.7秒）</p>
+        </div>
+        <p id="message" class="message" role="status">「ゲームスタート」を押して遊ぼう！</p>
+      </section>
+
+      <aside class="sidebar">
+        <div class="mascot-card">
+          <div class="card-head"><span class="status-dot"></span><span>NEKO REACTION</span></div>
+          <img id="cat-character" class="cat-character" src="assets/cat0.png" alt="紫色のヘッドセットをした黒ネコ・通常の表情" />
+          <p id="cat-line" class="speech">ピンボールにチャレンジ！</p>
+          <button type="button" class="reaction-expand" id="mobile-reaction-open" aria-label="ネコのリアクションを拡大表示">⤢</button>
+        </div>
+        <div class="mobile-audio" aria-label="スマホ用の音声・ゲーム設定">
+          <button id="mobile-bgm-btn" class="mobile-audio-btn" type="button" aria-pressed="true">♫ BGM ON</button>
+          <button id="mobile-sfx-btn" class="mobile-audio-btn" type="button" aria-pressed="true">♪ 効果音 ON</button>
+          <button id="mobile-reset-btn" class="mobile-icon-btn" type="button" aria-label="ゲームを最初から始める">↻</button>
+          <button id="mobile-settings-btn" class="mobile-icon-btn" type="button" aria-haspopup="dialog" aria-controls="mobile-settings-panel" aria-label="音量設定を表示">⚙</button>
+        </div>
+        <div class="info-card desktop-compact-tools">
+          <p class="desktop-shortcut-hint"><strong>PC操作</strong>　← / →・A / D：フリッパー<br><strong>発射</strong>　Space 長押し → 離す</p>
+          <details class="desktop-menu desktop-help-details">
+            <summary><span>🎮 あそびかた</span><span class="desktop-arrow" aria-hidden="true">⌄</span></summary>
+            <div class="desktop-menu-content">
+              <p><strong>PC</strong>　← / A、→ / D：左右フリッパー<br><strong>発射</strong>　Space 長押し → 離す</p>
+              <p><strong>スマホ</strong>　LEFT / RIGHT、発射ボタン長押し → 離す</p>
+              <div class="rule"><span>🐾 肉球バンパー ×3</span><b>+100</b></div>
+              <div class="rule"><span>⭐ スター ×3</span><b>+250</b></div>
+              <div class="rule"><span>🥫 ネコの缶詰</span><b>+150</b></div>
+              <div class="rule"><span>🐱 ネコゲート</span><b>+500</b></div>
+              <p class="sound-note">8bit効果音：発射・ヒット（全ターゲット共通）・ゲームオーバー</p>
+            </div>
+          </details>
+          <details class="desktop-menu desktop-sound-details">
+            <summary><span>♫ 音声設定</span><span class="desktop-arrow" aria-hidden="true">⌄</span></summary>
+            <div class="desktop-menu-content">
+              <div class="audio-panel" aria-label="BGMと効果音の設定">
+                <button id="bgm-btn" type="button" class="quiet" aria-pressed="true">♫ BGM：ON</button>
+                <label class="bgm-volume-label" for="bgm-volume">BGM音量 <output id="bgm-volume-value" for="bgm-volume">30%</output></label>
+                <input id="bgm-volume" type="range" min="0" max="100" step="5" value="30" aria-label="BGM音量" />
+                <button id="sound-btn" type="button" class="quiet" aria-pressed="true">♪ 効果音：ON</button>
+                <p class="audio-note">BGM：160 BPM・8bit・48秒ループ</p>
+              </div>
+            </div>
+          </details>
+          <button id="restart-btn" type="button" class="secondary desktop-restart">↻ 最初から遊ぶ</button>
+        </div>
+      </aside>
+    </div>
+    <div id="mobile-help-panel" class="mobile-modal" role="dialog" aria-modal="true" aria-label="あそびかた" hidden>
+      <div class="mobile-modal-card" role="document">
+        <div class="modal-heading"><strong>🎮 あそびかた</strong><button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button></div>
+        <p><strong>LEFT / RIGHT</strong>：左右のフリッパーを操作</p>
+        <p><strong>長押し発射</strong>：押してパワーをため、離すと発射</p>
+        <p>ボールを落とさずにターゲットに当てて得点を稼ごう！</p>
+        <div class="mobile-rule"><span>🐾 肉球バンパー</span><b>+100</b></div>
+        <div class="mobile-rule"><span>⭐ スター</span><b>+250</b></div>
+        <div class="mobile-rule"><span>🥫 ネコ缶</span><b>+150</b></div>
+        <div class="mobile-rule"><span>🐱 ネコゲート</span><b>+500</b></div>
+        <p class="modal-hint">PCでは ← / A、→ / D、Spaceキーでも操作できます。</p>
+        <button type="button" class="modal-done" data-close-modal>ゲームに戻る</button>
+      </div>
+    </div>
+    <div id="mobile-reaction-panel" class="mobile-modal" role="dialog" aria-modal="true" aria-label="ネコのリアクション" hidden>
+      <div class="mobile-modal-card reaction-modal-card" role="document">
+        <div class="modal-heading"><strong>🐱 NEKO REACTION</strong><button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button></div>
+        <img id="mobile-reaction-character" src="assets/cat0.png" alt="巧みなネコのリアクション" />
+        <p id="mobile-reaction-line">ピンボールにチャレンジ！</p>
+        <button type="button" class="modal-done" data-close-modal>ゲームに戻る</button>
+      </div>
+    </div>
+    <div id="mobile-settings-panel" class="mobile-modal" role="dialog" aria-modal="true" aria-label="ゲーム設定" hidden>
+      <div class="mobile-modal-card" role="document">
+        <div class="modal-heading"><strong>⚙ ゲーム設定</strong><button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button></div>
+        <label for="mobile-volume">BGM音量：<output id="mobile-volume-value">30%</output></label>
+        <input id="mobile-volume" class="mobile-volume" type="range" min="0" max="100" step="5" value="30" />
+        <p class="modal-hint">BGMと効果音は画面下部のボタンから個別に切り替えられます。</p>
+        <button id="mobile-settings-restart" type="button" class="modal-done">↻ ゲームを最初から</button>
+        <button type="button" class="modal-done modal-secondary" data-close-modal>ゲームに戻る</button>
+      </div>
+    </div>
+    <footer>巧みなネコ PIXEL PINBALL · HTML / CSS / JavaScript · v20 PC案② ＋ スマホ案C対応版</footer>
+  </main>
+  <audio id="bgm-player" loop preload="none" aria-label="ピンボールの8bit BGM">
+    <source src="assets/bgm_arcade_160bpm.mp3" type="audio/mpeg" />
+    <source src="assets/bgm_arcade_160bpm.ogg" type="audio/ogg" />
+  </audio>
+  <script src="game.js" defer></script>
+</body>
+</html>

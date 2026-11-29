@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17143a">
+  <meta name="description" content="巧みなネコのブラウザゲーム COIN HUNTER。青空のドット絵ステージでコイン・魚・ネコ缶を集めよう！">
+  <title>巧みなネコ | COIN HUNTER 青空ステージ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+<main class="arcade">
+  <!-- 音楽はゲーム開始時のみ再生。ゲーム開始・着地の効果音はありません。 -->
+  <audio id="bgm" src="assets/coin-hunter-bgm-120bpm.mp3" preload="auto"></audio>
+  <header class="arcade-header">
+    <div class="brand">
+      <img src="assets/sprites/idle_0.png" alt="巧みなネコ" width="64" height="72">
+      <div><p class="overline">TAKUMI NA NEKO</p><h1>COIN HUNTER</h1></div>
+    </div>
+    <div class="hud" aria-label="ゲーム状況">
+      <div><span>SCORE</span><strong id="score">000000</strong></div>
+      <div><span>TIME</span><strong id="time">60</strong></div>
+      <div><span>BEST</span><strong id="best">000000</strong></div>
+      <button id="pause" class="pause-button" type="button" disabled aria-label="一時停止">Ⅱ</button>
+      <button id="music-toggle" class="music-button" type="button" aria-label="BGMをオフにする" aria-pressed="true" title="BGMのオン・オフ">♪ ON</button>
+      <button id="se-toggle" class="se-button" type="button" aria-label="効果音をオフにする" aria-pressed="true" title="SEのオン・オフ">SE ON</button>
+    </div>
+  </header>
+
+  <section class="game-screen" aria-label="コインハンターのゲーム画面">
+    <canvas id="game" width="960" height="540" aria-label="巧みなネコを左右に動かしてジャンプし、空から降ってくるアイテムを集めるゲーム"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="dialog">
+        <img src="assets/sprites/idle_0.png" alt="" width="92" height="104">
+        <p class="eyebrow">BLUE SKY STAGE</p>
+        <h2 id="overlay-title">COIN HUNTER</h2>
+        <p id="overlay-text">青空のステージでコイン・魚・ネコの缶詰を集めよう！</p>
+        <button id="start" class="start-button" type="button" disabled>画像を読み込み中…</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="score-guide" aria-label="アイテムの獲得ポイント">
+    <div class="score-item"><img src="assets/coin.png" alt=""><span>コイン</span><strong>10P</strong></div>
+    <div class="score-item"><img src="assets/fish.png" alt=""><span>魚</span><strong>20P</strong></div>
+    <div class="score-item"><img src="assets/cat-can.png" alt=""><span>ネコの缶詰</span><strong>50P</strong></div>
+  </section>
+
+  <div class="controls" aria-label="操作方法">
+    <div class="direction-buttons">
+      <button type="button" data-control="left" aria-label="左に移動">◀</button>
+      <button type="button" data-control="right" aria-label="右に移動">▶</button>
+    </div>
+    <p>PC：← → または A / D で移動<br>Space・↑・W でジャンプ</p>
+    <button class="jump" type="button" data-control="jump" aria-label="ジャンプ">▲ JUMP</button>
+  </div>
+  <footer>60秒でハイスコアを目指そう！　│　PC・スマホ対応　│　オリジナル8bit BGM（120 BPM）　│　効果音：魔王魂</footer>
+</main>
+</body>
+</html>

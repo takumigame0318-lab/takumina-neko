@@ -1,0 +1,44 @@
+:root{--black:#15102c;--night:#26143e;--purple:#a576f5;--light:#eacbff;--gold:#ffe16a;--white:#fff9ff}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;padding:16px 10px;background:radial-gradient(ellipse at 50% 0,#3c2a69 0,#15102c 65%,#090717 100%);color:var(--white);font-family:ui-monospace,'Yu Gothic',Meiryo,monospace}
+.arcade{max-width:1130px;margin:0 auto;background:#1c1230;border:4px solid #9165d1;box-shadow:0 0 0 4px #100b20,0 0 32px #8e5ce060}
+.arcade-header{padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#221339;border-bottom:4px solid #754bb5}
+.brand{display:flex;align-items:center;gap:7px;min-width:0}.brand img{width:63px;height:70px;object-fit:contain;image-rendering:pixelated}
+.overline{color:#ca9fff;font-size:11px;letter-spacing:1.8px;font-weight:900;margin:0 0 6px}
+h1{font-size:clamp(21px,3vw,31px);letter-spacing:1px;margin:0;line-height:1.15;text-shadow:3px 3px #613b96}
+.hud{display:flex;align-items:stretch;gap:7px}.hud>div{min-width:117px;padding:8px 7px;text-align:center;background:#100a21;border:2px solid #ad78fa;box-shadow:inset -3px -3px #33204d}
+.hud span{display:block;color:#cfb2fd;font-size:11px;font-weight:900}.hud strong{display:block;color:var(--gold);font-size:clamp(15px,2.1vw,22px);font-variant-numeric:tabular-nums;margin-top:5px}
+.pause-button{width:53px;padding:5px;color:#fff;font-size:23px;border:2px solid #dab2fa;background:#613f97;cursor:pointer}.pause-button:disabled{opacity:.4;cursor:default}
+.game-screen{position:relative;background:#168ee4;overflow:hidden;border-top:2px solid #14102a;border-bottom:4px solid #683eaa}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none}
+.overlay{position:absolute;inset:0;background:#0e0b27bd;display:grid;place-items:center;padding:12px}.overlay.hidden{display:none}
+.dialog{width:min(400px,95%);padding:14px 16px;text-align:center;background:#1e1438f5;border:3px solid #be8bff;box-shadow:5px 5px #0d091a}
+.dialog img{height:98px;width:auto;image-rendering:pixelated;display:block;margin:auto}
+.eyebrow{color:#bcebfa;letter-spacing:2px;font-size:12px;font-weight:900;margin:6px 0}
+h2{color:#fff6ff;text-shadow:3px 3px #7046b5;font-size:clamp(19px,4vw,29px);margin:7px 0}.dialog p:not(.eyebrow){color:#e5d7f8;font-size:14px;line-height:1.6}
+.start-button,.controls button{font:900 16px ui-monospace,Meiryo,monospace;user-select:none;-webkit-user-select:none;touch-action:none;color:white;cursor:pointer;border:3px solid #e1c0ff;background:#7a49c2;box-shadow:4px 4px #37205e}
+.start-button{padding:12px 20px}.start-button:disabled{opacity:.55;cursor:wait}
+.start-button:not(:disabled):active,.controls button:active{transform:translate(3px,3px);box-shadow:1px 1px #37205e}
+.score-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px 0}
+.score-item{display:flex;justify-content:center;align-items:center;gap:9px;padding:7px 10px;background:#100a20;border:2px solid #6d4b9d;min-width:0}
+.score-item img{width:46px;height:40px;object-fit:contain;image-rendering:pixelated}.score-item span{font-size:14px;font-weight:900;white-space:nowrap}.score-item strong{color:#ffe57a;font-size:18px;white-space:nowrap}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 17px}
+.direction-buttons{display:flex;gap:12px}.controls button{min-width:79px;min-height:59px;font-size:27px}.controls .jump{font-size:19px;min-width:124px}.controls p{text-align:center;color:#cbb5e9;font-size:12px;line-height:1.7;margin:0}
+footer{text-align:center;font-size:11px;color:#bca5d9;padding:4px 10px 13px}
+@media(max-width:720px){body{padding:6px}.arcade-header{padding:9px;flex-wrap:wrap;gap:8px}.brand img{width:45px;height:49px}.brand h1{font-size:23px}.hud{width:100%;gap:5px}.hud>div{min-width:0;flex:1;padding:6px 2px}.hud span{font-size:10px}.hud strong{font-size:15px}.pause-button{width:46px}.score-guide{padding:7px 5px 0;gap:4px}.score-item{gap:2px;padding:5px 2px;flex-direction:column}.score-item img{width:34px;height:31px}.score-item span{font-size:11px}.score-item strong{font-size:16px}.controls{padding:13px 10px}.controls p{display:none}.controls button{min-width:72px;min-height:56px}.controls .jump{min-width:116px}}
+@media(max-width:460px){.arcade{border-width:3px}.brand h1{font-size:19px}.hud span{font-size:9px}.hud strong{font-size:13px}.dialog img{height:54px}.dialog{padding:7px}.eyebrow{font-size:10px}.dialog h2{font-size:20px;margin:3px}.dialog p:not(.eyebrow){font-size:11px;margin:5px}.start-button{padding:8px 12px;font-size:13px}.score-item span{font-size:10px}.score-item strong{font-size:14px}.controls button{min-width:65px}.controls .jump{min-width:97px;font-size:15px}footer{font-size:10px}}
+
+/* BGMの音量切り替え。元のドット調UIに合わせたボタン */
+.music-button{min-width:62px;padding:5px 6px;color:#fffbd9;font-size:13px;font-weight:900;background:#50347f;border:2px solid #dab2fa;cursor:pointer;box-shadow:inset -2px -2px #2b184a;white-space:nowrap}
+.music-button[aria-pressed="false"]{color:#b5a3cb;background:#261a3a}
+.music-button:focus-visible,.pause-button:focus-visible,.start-button:focus-visible{outline:3px solid #ffe77a;outline-offset:2px}
+@media(max-width:720px){.music-button{min-width:51px;font-size:11px;padding:5px 2px}}
+@media(max-width:460px){.music-button{min-width:45px;font-size:10px;padding:4px 1px}}
+
+/* 効果音のON/OFF。BGMとは独立して切り替え可能。 */
+.se-button{min-width:64px;padding:5px 6px;color:#fffbd9;font-size:12px;font-weight:900;background:#50347f;border:2px solid #dab2fa;cursor:pointer;box-shadow:inset -2px -2px #2b184a;white-space:nowrap}
+.se-button[aria-pressed="false"]{color:#b5a3cb;background:#261a3a}
+.se-button:focus-visible{outline:3px solid #ffe77a;outline-offset:2px}
+@media(max-width:720px){.se-button{min-width:52px;font-size:11px;padding:5px 2px}}
+@media(max-width:460px){.se-button{min-width:45px;font-size:10px;padding:4px 1px}}

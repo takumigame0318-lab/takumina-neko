@@ -1,0 +1,134 @@
+{
+  "image": "atlas.png",
+  "width": 384,
+  "height": 192,
+  "tileSize": 64,
+  "frames": {
+    "sand": {
+      "file": "terrain/sand.png",
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "sand-crack": {
+      "file": "terrain/sand-crack.png",
+      "x": 64,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "sand-ripples": {
+      "file": "terrain/sand-ripples.png",
+      "x": 128,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "sandstone": {
+      "file": "terrain/sandstone.png",
+      "x": 192,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "scarab-idle": {
+      "file": "guardians/scarab-idle.png",
+      "x": 256,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "scarab-step": {
+      "file": "guardians/scarab-step.png",
+      "x": 320,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "mummy-idle": {
+      "file": "guardians/mummy-idle.png",
+      "x": 0,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "mummy-step": {
+      "file": "guardians/mummy-step.png",
+      "x": 64,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "medjed-idle": {
+      "file": "guardians/medjed-idle.png",
+      "x": 128,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "medjed-step": {
+      "file": "guardians/medjed-step.png",
+      "x": 192,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "anubis-idle": {
+      "file": "guardians/anubis-idle.png",
+      "x": 256,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "anubis-step": {
+      "file": "guardians/anubis-step.png",
+      "x": 320,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "chest-closed": {
+      "file": "treasure/chest-closed.png",
+      "x": 0,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "chest-open": {
+      "file": "treasure/chest-open.png",
+      "x": 64,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "key": {
+      "file": "treasure/key.png",
+      "x": 128,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "paw-amulet": {
+      "file": "treasure/paw-amulet.png",
+      "x": 192,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "sun-coin": {
+      "file": "treasure/sun-coin.png",
+      "x": 256,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "lapis": {
+      "file": "treasure/lapis.png",
+      "x": 320,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    }
+  }
+}

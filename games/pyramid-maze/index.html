@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#211e1a">
+  <title>巧みなネコの迷路　ピラミッドの冒険</title>
+  <link rel="icon" href="assets/cat-idle.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <img class="brand-cat" src="assets/cat-idle.png" width="66" height="66" alt="">
+      <div>
+        <p class="series">巧みなネコの迷路</p>
+        <h1>ピラミッドの冒険</h1>
+      </div>
+    </div>
+    <button type="button" class="help-button" id="help-open" aria-haspopup="dialog"><span aria-hidden="true">?</span>遊び方</button>
+  </header>
+
+  <main class="game-layout">
+    <section class="field" aria-label="迷路">
+      <div class="field-bar">
+        <div class="field-info"><strong id="map-level">やさしい</strong><span class="divider" aria-hidden="true"></span><span id="map-size">15 × 15</span></div>
+        <span class="map-clock" aria-hidden="true">タイム <b id="mobile-time">00:00.0</b></span>
+        <button class="view-button" type="button" id="zoom-button" aria-pressed="false"><span class="view-glyph" aria-hidden="true"></span><span id="zoom-label">拡大表示</span></button>
+      </div>
+      <div class="map-frame">
+        <canvas id="board" width="640" height="640" tabindex="0" aria-label="迷路。矢印キー、WASD、または方向ボタンで移動します。">矢印キー、WASD、または方向ボタンで巧みなネコを動かします。</canvas>
+        <div id="load-note" class="load-note">遺跡を読み込んでいます…</div>
+      </div>
+      <p id="notice" class="notice" role="status" aria-live="polite" aria-atomic="true">最初の一歩でタイム計測が始まります。</p>
+    </section>
+
+    <section class="panel record" aria-label="探索の記録">
+      <div class="mission">
+        <canvas id="mission-icon" data-sprite="key" width="64" height="64" aria-hidden="true"></canvas>
+        <div><p class="panel-eyebrow" id="mission-label">探索目標</p><h2 id="mission-text">カギを見つけよう</h2></div>
+      </div>
+      <div class="measurements">
+        <div><span>タイム</span><strong id="time">00:00.0</strong></div>
+        <div><span>スコア</span><strong><b id="score">0</b><small>点</small></strong></div>
+      </div>
+      <dl class="sub-stats">
+        <div><dt>お宝</dt><dd id="loot">0 / 7</dd></div>
+        <div><dt>歩数</dt><dd id="steps">0</dd></div>
+        <div><dt>接触加算</dt><dd id="penalty">+0秒</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel controls" aria-label="移動">
+      <div class="controls-copy">
+        <h2>移動</h2>
+        <p>方向ボタンを長押しで連続移動</p>
+        <p class="keyboard-hint"><kbd>↑↓←→</kbd><span> / </span><kbd>WASD</kbd></p>
+      </div>
+      <div class="dpad" role="group" aria-label="移動する方向">
+        <button type="button" data-dir="up" aria-label="上へ移動"><i aria-hidden="true"></i></button>
+        <button type="button" data-dir="left" aria-label="左へ移動"><i aria-hidden="true"></i></button>
+        <span class="pad-center" aria-hidden="true"></span>
+        <button type="button" data-dir="right" aria-label="右へ移動"><i aria-hidden="true"></i></button>
+        <button type="button" data-dir="down" aria-label="下へ移動"><i aria-hidden="true"></i></button>
+      </div>
+    </section>
+
+    <section class="panel options" aria-label="迷路の設定">
+      <div class="difficulty-heading"><h2>難易度</h2><span id="guard-count">番人 4体</span></div>
+      <div class="levels" role="group" aria-label="難易度を選ぶと新しい迷路になります">
+        <button type="button" data-level="easy" aria-pressed="true">やさしい</button>
+        <button type="button" data-level="normal" aria-pressed="false">ふつう</button>
+        <button type="button" data-level="hard" aria-pressed="false">むずかしい</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="new-maze">新しい迷路</button>
+        <button type="button" id="restart">リスタート</button>
+      </div>
+      <div class="sound-controls" role="group" aria-label="音の設定">
+        <button type="button" id="music-toggle" aria-label="BGM" aria-pressed="true">BGM <b aria-hidden="true">オン</b></button>
+        <button type="button" id="effects-toggle" aria-label="効果音" aria-pressed="true">効果音 <b aria-hidden="true">オン</b></button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="help" aria-labelledby="help-title">
+    <div class="help-inner">
+      <div class="dialog-bar"><h2 id="help-title">遊び方</h2><button type="button" id="help-close" aria-label="遊び方を閉じる" autofocus>閉じる</button></div>
+      <p>巧みなネコで金のカギを拾い、宝箱に着くとクリア。お宝の回収は自由で、時間制限はありません。</p>
+      <h3>遺跡の番人</h3>
+      <p>番人は三差路や十字路から動き始めます。やさしいは各1体、ふつうは各2体、むずかしいは各3体です。</p>
+      <ul class="guardian-list">
+        <li><canvas data-sprite="mummy-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>ミイラ</strong><span>ネコが2歩進むごとに、一歩移動。</span></div></li>
+        <li><canvas data-sprite="medjed-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>メジェド</strong><span>4歩ごとに、2つの場所をワープ。</span></div></li>
+        <li><canvas data-sprite="anubis-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>アヌビス</strong><span>ネコの一歩ごとに、宝箱に近い通路を巡回。</span></div></li>
+        <li><canvas data-sprite="scarab-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>スカラベ</strong><span>ネコが3歩進むたびに1マス動き、通路3マスを往復。</span></div></li>
+      </ul>
+      <p>番人と重なったりすれ違ったりするとタイムに<strong>3秒加算</strong>。カギとお宝は保持し、接触後の2歩は追加加算を受けません。</p>
+      <h3>お宝の得点</h3>
+      <div class="loot-legend">
+        <span><canvas data-sprite="paw-amulet" width="64" height="64" aria-hidden="true"></canvas>肉球 100点</span>
+        <span><canvas data-sprite="sun-coin" width="64" height="64" aria-hidden="true"></canvas>金貨 50点</span>
+        <span><canvas data-sprite="lapis" width="64" height="64" aria-hidden="true"></canvas>ラピス 300点</span>
+      </div>
+      <p>「新しい迷路」と難易度の変更で配置が変わります。「リスタート」は同じ迷路を、番人も同じ初期位置からやり直せます。</p>
+      <p class="sound-credit">探索BGM「砂に眠る回廊」<br>効果音　<a href="https://maou.audio/" target="_blank" rel="noopener">魔王魂</a>（森田交一）</p>
+    </div>
+  </dialog>
+  <dialog id="victory" aria-labelledby="victory-title">
+    <img id="victory-art" src="assets/clear-scene.webp" width="1280" height="720" alt="Congratulations!!　紫のヘッドホンをつけた巧みなネコが宝箱を開けて喜んでいる。中には赤・青・緑の宝石、翼形の首飾り、金の腕輪。">
+    <div class="victory-inner">
+      <div class="victory-heading">
+        <h2 id="victory-title" tabindex="-1" autofocus>宝箱を開けた！</h2>
+        <button type="button" id="victory-close" class="view-button" aria-label="クリア画面を閉じて迷路を見る">迷路を見る</button>
+      </div>
+      <dl class="victory-record">
+        <div><dt>クリアタイム</dt><dd id="victory-time"></dd></div>
+        <div><dt>スコア</dt><dd id="victory-score"></dd></div>
+      </dl>
+      <div class="actions">
+        <button type="button" class="primary" id="victory-new">新しい迷路</button>
+        <button type="button" id="victory-restart">同じ迷路で再挑戦</button>
+      </div>
+    </div>
+  </dialog>
+  <noscript><p class="noscript">このゲームを遊ぶにはブラウザでJavaScriptを有効にしてください。</p></noscript>
+  <img id="atlas-source" src="assets/atlas.png" alt="" hidden>
+  <img id="cat-source" src="assets/cat.png" alt="" hidden>
+  <script src="maze.js"></script>
+  <script src="renderer.js"></script>
+  <script src="assets/sound-bank.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
