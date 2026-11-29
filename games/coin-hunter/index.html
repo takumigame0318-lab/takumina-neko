@@ -1,6 +1,29 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<!-- Google Analytics GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5ZES8JHSL"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-K5ZES8JHSL');
+</script>
+<script>
+// Game analytics: elapsed foreground time, excluding explicit pauses.
+window.nekoAnalytics = (() => {
+  let active=false, paused=false, since=null, total=0, details={};
+  const send=(name,params)=>{try{gtag('event',name,params)}catch(e){}};
+  function sync(){if(since!==null){total+=performance.now()-since;since=null;}if(active&&!paused&&!document.hidden)since=performance.now();}
+  function end(result,extra={}){if(!active)return;sync();active=false;since=null;const p={...details,...extra,result,play_seconds:Math.round(total/1000)};if(result!=='abandon')send('game_'+result,p);else send('game_abandon',p);send('game_play_time',p);}
+  function start(extra={}){if(active)end('abandon');details={game_name:'coin_hunter',...extra};total=0;active=true;paused=false;sync();send('game_start',details);}
+  function pause(value){paused=value;sync();}
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('pagehide',()=>end('abandon'));
+  return {start,end,pause,ensure(extra={}){if(!active)start(extra);}};
+})();
+</script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17143a">

@@ -342,6 +342,7 @@
   function hideOverlay() { el.overlay.classList.add('hidden'); }
 
   function start() {
+    nekoAnalytics.end("abandon");
     score = 0; remaining = 3; updateHud();
     state = 'ready'; ball = { x: LAUNCHER_CENTER_X, y: springBallY(0), vx: 0, vy: 0, r: RAD };
     launchDistance = 0; gateCooldown = 0; pointsFlash = null; bumperStreak = 0; lastBumperHit = -10000;
@@ -357,6 +358,7 @@
   }
   function launch(power) {
     if (state !== 'ready') return;
+    nekoAnalytics.ensure();
     lastLaunchCharge = clamp(power, 0, 1);
     charge = lastLaunchCharge; // メーターは発射時のパワーをしばらく表示
     launchPower = MIN_LAUNCH_SPEED + (MAX_LAUNCH_SPEED - MIN_LAUNCH_SPEED) * lastLaunchCharge;
@@ -379,6 +381,7 @@
     // ボールを1球失っただけではゲームオーバー音は鳴らさない。
     if (remaining <= 0) {
       state = 'over'; ball = null;
+      nekoAnalytics.end('over',{score});
       pauseBgm(true);
       stopSounds();
       playEffect('gameover');

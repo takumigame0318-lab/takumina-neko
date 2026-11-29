@@ -111,6 +111,7 @@
     }
 
     function resetRun(message) {
+      nekoAnalytics.end("abandon");
       audio.reset();
       releaseAll();
       if (victory.open) victory.close();
@@ -137,10 +138,12 @@
       const now = performance.now();
       const event = PyramidMaze.move(run, direction, now);
       if (!event) return;
+      if (run.steps > 0) nekoAnalytics.ensure({difficulty:level.difficulty});
       audio.step(event);
       renderer.animateStep(event, now);
       updateRecord(now);
       if (event.chest === "open") {
+        nekoAnalytics.end("clear", {clear_seconds: Math.round(PyramidMaze.timeMs(run, now)/1000)});
         releaseAll();
         setNotice("クリア！  " + time.textContent, "success");
         get("victory-time").textContent = time.textContent;
@@ -249,9 +252,9 @@
       manualZoom = zoom;
       showZoom();
     });
-    get("help-open").addEventListener("click", () => { releaseAll(); help.showModal(); });
+    get("help-open").addEventListener("click", () => { releaseAll(); nekoAnalytics.pause(true); help.showModal(); });
     get("help-close").addEventListener("click", () => help.close());
-    help.addEventListener("close", releaseAll);
+    help.addEventListener("close", () => {releaseAll(); nekoAnalytics.pause(false);});
 
     newMaze("easy");
     get("load-note").hidden = true;

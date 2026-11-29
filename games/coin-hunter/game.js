@@ -231,6 +231,7 @@
   function startGame() {
     if (state === "loading") return;
     if (state === "paused") {
+      nekoAnalytics.pause(false);
       state = "playing";
       ui.overlay.classList.add("hidden");
       ui.pause.disabled = false;
@@ -242,6 +243,7 @@
     if (frameHandle !== null) cancelAnimationFrame(frameHandle);
     stopEffects(); // 前回のゲーム終了ジングルを止める
     resetGame();
+    nekoAnalytics.start();
     state = "playing";
     ui.overlay.classList.add("hidden");
     ui.pause.disabled = false;
@@ -254,6 +256,7 @@
   function pauseGame() {
     if (state !== "playing") return;
     state = "paused";
+    nekoAnalytics.pause(true);
     pauseBgm();
     stopEffects();
     if (frameHandle !== null) cancelAnimationFrame(frameHandle);
@@ -264,6 +267,7 @@
   }
 
   function finishGame() {
+    nekoAnalytics.end("finish", {score});
     state = "ended";
     stopBgm();
     stopEffects();
