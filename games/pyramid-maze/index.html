@@ -41,13 +41,12 @@
       </div>
       <div class="measurements">
         <div><span>タイム</span><strong id="time">00:00.0</strong></div>
-        <div><span>スコア</span><strong><b id="score">0</b><small>点</small></strong></div>
       </div>
-      <dl class="sub-stats">
-        <div><dt>お宝</dt><dd id="loot">0 / 7</dd></div>
-        <div><dt>歩数</dt><dd id="steps">0</dd></div>
-        <div><dt>接触加算</dt><dd id="penalty">+0秒</dd></div>
-      </dl>
+      <div class="inventory" aria-label="所持護符">
+        <span title="ウジャトの眼（セト・ホルス用）"><canvas data-sprite="wedjat-eye" width="64" height="64" aria-hidden="true"></canvas><span>ウジャトの眼</span><b id="stock-wedjat-eye">0</b></span>
+        <span title="ジェド柱（ミイラ・アヌビス用）"><canvas data-sprite="djed-pillar" width="64" height="64" aria-hidden="true"></canvas><span>ジェド柱</span><b id="stock-djed-pillar">0</b></span>
+        <span title="ハートスカラベ（メジェド・セベク用）"><canvas data-sprite="heart-scarab" width="64" height="64" aria-hidden="true"></canvas><span>ハートスカラベ</span><b id="stock-heart-scarab">0</b></span>
+      </div>
     </section>
 
     <section class="panel controls" aria-label="移動">
@@ -66,7 +65,7 @@
     </section>
 
     <section class="panel options" aria-label="迷路の設定">
-      <div class="difficulty-heading"><h2>難易度</h2><span id="guard-count">番人 4体</span></div>
+      <div class="difficulty-heading"><h2>難易度</h2><span id="guard-count">番人 7体</span></div>
       <div class="levels" role="group" aria-label="難易度を選ぶと新しい迷路になります">
         <button type="button" data-level="easy" aria-pressed="true">やさしい</button>
         <button type="button" data-level="normal" aria-pressed="false">ふつう</button>
@@ -86,22 +85,26 @@
   <dialog id="help" aria-labelledby="help-title">
     <div class="help-inner">
       <div class="dialog-bar"><h2 id="help-title">遊び方</h2><button type="button" id="help-close" aria-label="遊び方を閉じる" autofocus>閉じる</button></div>
-      <p>巧みなネコで金のカギを拾い、宝箱に着くとクリア。お宝の回収は自由で、時間制限はありません。</p>
+      <p>巧みなネコで金のカギを拾い、宝箱に着くとクリア。護符を拾うと対応する番人を倒せます。時間制限はありません。</p>
       <h3>遺跡の番人</h3>
-      <p>番人は三差路や十字路から動き始めます。やさしいは各1体、ふつうは各2体、むずかしいは各3体です。</p>
+      <p>通常の番人は三差路や十字路から動き始めます。全7種類が登場し、やさしいは7体、ふつうは13体、むずかしいは19体です。アヌビスが少なくとも1体、宝箱から通路で2マス以内を巡回します。</p>
       <ul class="guardian-list">
         <li><canvas data-sprite="mummy-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>ミイラ</strong><span>ネコが2歩進むごとに、一歩移動。</span></div></li>
         <li><canvas data-sprite="medjed-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>メジェド</strong><span>4歩ごとに、2つの場所をワープ。</span></div></li>
         <li><canvas data-sprite="anubis-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>アヌビス</strong><span>ネコの一歩ごとに、宝箱に近い通路を巡回。</span></div></li>
-        <li><canvas data-sprite="scarab-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>スカラベ</strong><span>ネコが3歩進むたびに1マス動き、通路3マスを往復。</span></div></li>
+        <li><canvas data-sprite="set-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>セト</strong><span>手を上げ、金の枠で予告。次の一歩で直線2マスに砂つむじを放つ。</span></div></li>
+        <li><canvas data-sprite="sobek-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>セベク</strong><span>口を開いて通路を予告し、次の一歩で2マス突進する。</span></div></li>
+        <li><canvas data-sprite="horus-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>ホルス</strong><span>4歩ごとに2地点を飛び移る。着地の一歩前に翼の影が現れる。</span></div></li>
+        <li><canvas data-sprite="ra-idle" width="64" height="64" aria-hidden="true"></canvas><div><strong>ラー</strong><span>宝箱から通路で3マス以内を4歩ごとに1マス巡回。直線最大3マスの「太陽光線」と、上下左右の通路を狙う「日輪の炎」を交互に放ちます。金色の床が予告で、次の一歩で発動。護符は効かず、接触・被弾で3秒加算。</span></div></li>
       </ul>
-      <p>番人と重なったりすれ違ったりするとタイムに<strong>3秒加算</strong>。カギとお宝は保持し、接触後の2歩は追加加算を受けません。</p>
-      <h3>お宝の得点</h3>
-      <div class="loot-legend">
-        <span><canvas data-sprite="paw-amulet" width="64" height="64" aria-hidden="true"></canvas>肉球 100点</span>
-        <span><canvas data-sprite="sun-coin" width="64" height="64" aria-hidden="true"></canvas>金貨 50点</span>
-        <span><canvas data-sprite="lapis" width="64" height="64" aria-hidden="true"></canvas>ラピス 300点</span>
-      </div>
+      <p>対応する護符を持たずに番人に当たるとタイムに<strong>3秒加算</strong>。カギと手持ちの護符は保持し、接触後の2歩は追加加算を受けません。</p>
+      <h3>撃退できる番人</h3>
+      <p>対応する番人やその攻撃に当たると、護符を自動で1個使い、その1体を倒します。</p>
+      <ul class="guardian-list">
+        <li><canvas data-sprite="wedjat-eye" width="64" height="64" aria-hidden="true"></canvas><div><strong>ウジャトの眼</strong><span>セト・ホルス</span></div></li>
+        <li><canvas data-sprite="djed-pillar" width="64" height="64" aria-hidden="true"></canvas><div><strong>ジェド柱</strong><span>ミイラ・アヌビス</span></div></li>
+        <li><canvas data-sprite="heart-scarab" width="64" height="64" aria-hidden="true"></canvas><div><strong>ハートスカラベ</strong><span>メジェド・セベク</span></div></li>
+      </ul>
       <p>「新しい迷路」と難易度の変更で配置が変わります。「リスタート」は同じ迷路を、番人も同じ初期位置からやり直せます。</p>
       <p class="sound-credit">探索BGM「砂に眠る回廊」<br>効果音　<a href="https://maou.audio/" target="_blank" rel="noopener">魔王魂</a>（森田交一）</p>
     </div>
@@ -115,7 +118,6 @@
       </div>
       <dl class="victory-record">
         <div><dt>クリアタイム</dt><dd id="victory-time"></dd></div>
-        <div><dt>スコア</dt><dd id="victory-score"></dd></div>
       </dl>
       <div class="actions">
         <button type="button" class="primary" id="victory-new">新しい迷路</button>

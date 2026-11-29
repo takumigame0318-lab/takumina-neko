@@ -71,7 +71,7 @@ h1 { font: 700 clamp(30px, 3.5vw, 43px)/1.14 var(--serif); letter-spacing: .04em
 .panel-eyebrow { font-size: 12px; color: var(--gold); margin-bottom: 3px; }
 .mission h2 { font-size: 20px; }
 .mission.done h2 { color: var(--teal); }
-.measurements { display: grid; grid-template-columns: 1.15fr 1fr; margin-block: 15px; }
+.measurements { display: grid; grid-template-columns: 1fr; margin-block: 15px; }
 .measurements > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
 .measurements span { display: block; font-size: 12px; color: var(--soft); }
 .measurements strong { display: block; font: 600 25px/1.45 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -145,7 +145,7 @@ dialog::backdrop { background: #15110dd9; }
 .victory-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .victory-heading h2 { color: #ffdf9a; font: 700 clamp(22px,4.2vw,32px)/1.2 var(--serif); }
 #victory-close { min-height: 44px; padding-inline: 5px; flex-shrink: 0; text-decoration: underline; text-underline-offset: 3px; }
-.victory-record { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 13px; border-block: 1px solid var(--line); padding: 8px 0; }
+.victory-record { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 8px 0 13px; border-block: 1px solid var(--line); padding: 8px 0; }
 .victory-record div + div { border-left: 1px solid var(--line); padding-left: 16px; }
 .victory-record dt { color: var(--soft); font-size: 12px; }
 .victory-record dd { color: var(--ivory); font: 600 clamp(18px,3.4vw,24px)/1.4 var(--mono); }
@@ -189,3 +189,8 @@ dialog::backdrop { background: #15110dd9; }
   .record { grid-template-columns: 1fr; }
 }
 @media (pointer: coarse) { .keyboard-hint { display: none; } }
+
+.inventory { grid-column: 1/-1; border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 3px; }
+.inventory > span { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.inventory canvas { width: 30px; height: 30px; image-rendering: pixelated; }
+.inventory b { margin-left: auto; }

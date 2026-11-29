@@ -61,7 +61,7 @@
 
     function usualNotice() {
       if (!run.steps) return "カギを拾って宝箱へ。最初の一歩で計測開始。";
-      return run.hasKey ? "カギを手に、宝箱へ向かおう。" : "金のカギを探そう。お宝の回収はお好みで。";
+      return run.hasKey ? "カギを手に、宝箱へ向かおう。" : "金のカギを探そう。護符を拾うと番人を倒せます。";
     }
 
     function updateClock(now) {
@@ -75,10 +75,10 @@
 
     function updateRecord(now) {
       updateClock(now);
-      get("score").textContent = String(run.score);
-      get("steps").textContent = String(run.steps);
-      get("loot").textContent = run.collected.size + " / " + level.items.length;
-      get("penalty").textContent = "+" + (run.hits * PyramidMaze.HIT_MS / 1000) + "秒";
+      PyramidMaze.ITEMS.forEach((item, i) => {
+        get("stock-" + item.art).textContent = String(run.inventory[i]);
+      });
+      get("guard-count").textContent = "番人 " + (level.guards.length - run.defeated.size) + "体";
       get("mission-label").textContent = run.won ? "探索クリア" : (run.hasKey ? "カギ取得済み" : "探索目標");
       get("mission-text").textContent = run.won ? "宝箱を開けた！" : (run.hasKey ? "宝箱へ向かおう" : "カギを見つけよう");
       get("mission-text").closest(".mission").classList.toggle("done", run.won);
@@ -142,18 +142,20 @@
       updateRecord(now);
       if (event.chest === "open") {
         releaseAll();
-        setNotice("クリア！  " + time.textContent + "  ／  " + run.score + "点", "success");
+        setNotice("クリア！  " + time.textContent, "success");
         get("victory-time").textContent = time.textContent;
-        get("victory-score").textContent = run.score + "点";
         victory.showModal();
       } else if (event.chest === "locked") {
         setNotice("宝箱にはカギがかかっている。金のカギを探そう。", "normal", now + 2800);
       } else if (event.key) {
         setNotice("カギを手に入れた！ 宝箱を開けに行こう。", "success", now + 2800);
+      } else if (event.defeated) {
+        const { kind, amulet } = event.defeated;
+        setNotice(amulet + "で" + PyramidMaze.GUARDS[kind].name + "を倒した！", "success", now + 2300);
       } else if (event.hit) {
         setNotice(PyramidMaze.GUARDS[event.hit].name + "に接触！ +3秒。次の2歩は大丈夫。", "hit", now + 2300);
       } else if (event.item) {
-        setNotice(event.item.name + "を発見！ +" + event.item.points + "点", "success", now + 1700);
+        setNotice(event.item.name + "を入手！ " + event.item.targets.map(k => PyramidMaze.GUARDS[k].name).join("・") + "に有効。", "success", now + 1700);
       } else if (noticeUntil === Infinity) {
         setNotice(usualNotice(), "normal");
       }

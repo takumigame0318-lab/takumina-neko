@@ -4,9 +4,10 @@
 class PyramidRenderer {
   static walkStart = { right: 4, left: 10, up: 16, down: 22 };
   static frames = [
-    "sand", "sand-crack", "sand-ripples", "sandstone", "scarab-idle", "scarab-step",
+    "sand", "sand-crack", "sand-ripples", "sandstone",
     "mummy-idle", "mummy-step", "medjed-idle", "medjed-step", "anubis-idle", "anubis-step",
-    "chest-closed", "chest-open", "key", "paw-amulet", "sun-coin", "lapis"
+    "chest-closed", "chest-open", "key", "wedjat-eye", "djed-pillar", "heart-scarab",
+    "set-idle", "set-step", "sobek-idle", "sobek-step", "horus-idle", "horus-step", "ra-idle", "ra-sun"
   ];
 
   constructor(canvas, atlas, cat) {
@@ -125,28 +126,54 @@ class PyramidRenderer {
     sprite(this.level.chest, run.won ? "chest-open" : "chest-closed");
 
     for (const guard of this.level.guards) {
+      if (run.defeated.has(guard)) continue;
       const current = PyramidMaze.guardCell(guard, run.steps);
       const before = PyramidMaze.guardCell(guard, Math.max(0, run.steps - 1));
       const target = point(current), from = point(before);
       const moving = current !== before && walking;
-      const mix = guard.kind === "medjed" ? (progress < 0.5 ? 0 : 1) : progress;
+      const mix = (guard.kind === "medjed" || guard.kind === "horus") ? (progress < 0.5 ? 0 : 1) : progress;
       const x = from.x + (target.x - from.x) * mix;
       const y = from.y + (target.y - from.y) * mix;
-      const name = guard.kind + (moving ? "-step" : "-idle");
-      if (guard.kind === "scarab") {
-        const facingFrom = current === before ? target : from;
-        const facingTo = current === before
-          ? point(PyramidMaze.guardCell(guard, run.steps + PyramidMaze.GUARDS.scarab.every)) : target;
-        // 元画像は下向き。水平・垂直の進行方向に合わせて90度単位で回す。
-        const angle = Math.atan2(facingFrom.x - facingTo.x, facingTo.y - facingFrom.y);
-        ctx.save();
-        ctx.translate(Math.round(x) + 32, Math.round(y) + 32);
-        ctx.rotate(angle);
-        this.drawFrame(ctx, this.index.get(name), -32, -32);
-        ctx.restore();
-      } else {
-        this.drawFrame(ctx, this.index.get(name), x, y);
+      const phase = run.steps % PyramidMaze.GUARDS[guard.kind].every;
+      const strike = guard.kind === "set" || guard.kind === "sobek";
+      const action = strike ? phase === 1 || phase === 2 : moving;
+      const solar = guard.kind === "ra" ? PyramidMaze.raAttack(guard, run.steps) : null;
+      const name = guard.kind === "ra" ? (solar ? "ra-sun" : "ra-idle")
+        : guard.kind + (action ? "-step" : "-idle");
+      if (solar) {
+        for (const cell of solar.cells) {
+          const mark = point(cell);
+          ctx.fillStyle = solar.active ? "rgba(255,106,20,.55)" : "rgba(255,214,65,.23)";
+          ctx.fillRect(mark.x + 3, mark.y + 3, 58, 58);
+          corners(mark.x, mark.y, solar.active ? "#fff19d" : "#ffbd39");
+          if (solar.active) {
+            ctx.fillStyle = "#fff5ad";
+            ctx.fillRect(mark.x + 26, mark.y + 26, 12, 12);
+            ctx.fillRect(mark.x + 30, mark.y + 20, 4, 24);
+            ctx.fillRect(mark.x + 20, mark.y + 30, 24, 4);
+          }
+        }
       }
+      if (strike && (phase === 1 || phase === 2)) {
+        for (const cell of guard.cells.slice(1)) {
+          const mark = point(cell);
+          corners(mark.x, mark.y, phase === 1 ? "#eeb447" : "#f88938");
+          if (guard.kind === "set" && phase === 2) {
+            ctx.fillStyle = "#a96529";
+            ctx.fillRect(mark.x + 18, mark.y + 23, 26, 5);
+            ctx.fillRect(mark.x + 24, mark.y + 31, 16, 5);
+            ctx.fillRect(mark.x + 29, mark.y + 39, 7, 4);
+          }
+        }
+      }
+      if (guard.kind === "horus" && phase === 3) {
+        const landing = point(PyramidMaze.guardCell(guard, run.steps + 1));
+        ctx.fillStyle = "rgba(48,33,59,.75)";
+        ctx.fillRect(landing.x+17, landing.y+40, 30, 4);
+        ctx.fillRect(landing.x+12, landing.y+35, 9, 6);
+        ctx.fillRect(landing.x+43, landing.y+35, 9, 6);
+      }
+      this.drawFrame(ctx, this.index.get(name), x, y);
     }
 
     const catX = px * 64 - cameraX, catY = py * 64 - cameraY;
