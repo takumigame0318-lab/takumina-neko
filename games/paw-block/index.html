@@ -1,1 +1,23 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>巧みなネコの肉球ブロック</title><link rel="stylesheet" href="style.css"><body><main><header><span>TAKUMI NEKO • MINI GAMES</span><h1>巧みなネコの<span>肉球ブロック</span></h1><p>そろえて、消して、ハイスコアを目指そう。</p></header><section class="game"><div class="board"><canvas id="board" width="300" height="600" aria-label="落ちものパズルの盤面"></canvas><div id="overlay"><h2 id="message">肉球ブロック</h2><p id="detail">横一列をそろえるとブロックが消えるよ！</p><button id="start">スタート</button></div></div><aside><div class="panel">スコア<strong id="score">0</strong><small>ベスト <span id="best">0</span></small></div><div class="panel stats"><span>レベル<strong id="level">1</strong></span><span>消した列<strong id="lines">0</strong></span></div><div class="panel">つぎのブロック<canvas id="next" width="120" height="100"></canvas></div><img id="cat" src="assets/cat0.png" alt="紫のヘッドセットをつけた巧みなネコ"><p id="speech" aria-live="polite">のんびり楽しもう！</p><button id="pause">一時停止</button><button id="retry">やり直す</button><button id="sound-toggle" aria-pressed="true">サウンド ON</button></aside></section><nav aria-label="ゲーム操作"><button data-action="left" aria-label="左に移動">◀</button><button data-action="right" aria-label="右に移動">▶</button><button data-action="rotate" aria-label="回転">↻</button><button data-action="down" aria-label="下に移動">▼</button><button data-action="drop" aria-label="一気に落とす">⏬</button></nav><footer>← → 移動 ／ ↑ 回転 ／ ↓ 落下 ／ Space 一気に落下 ／ P 一時停止<br>スマホは下のボタンで操作できます。<br>効果音：魔王魂</footer></main><script src="sound-data.js"></script><script src="sound.js"></script><script src="game.js"></script></body></html>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>巧みなネコの肉球ブロック</title><link rel="stylesheet" href="style.css"><!-- Google Analytics GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5ZES8JHSL"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-K5ZES8JHSL');
+</script>
+<script>
+// Game analytics: elapsed foreground time, excluding explicit pauses.
+window.nekoAnalytics = (() => {
+  let active=false, paused=false, since=null, total=0, details={};
+  const send=(name,params)=>{try{gtag('event',name,params)}catch(e){}};
+  function sync(){if(since!==null){total+=performance.now()-since;since=null;}if(active&&!paused&&!document.hidden)since=performance.now();}
+  function end(result,extra={}){if(!active)return;sync();active=false;since=null;const p={...details,...extra,result,play_seconds:Math.round(total/1000)};if(result!=='abandon')send('game_'+result,p);else send('game_abandon',p);send('game_play_time',p);}
+  function start(extra={}){if(active)end('abandon');details={game_name:'paw_block',...extra};total=0;active=true;paused=false;sync();send('game_start',details);}
+  function pause(value){paused=value;sync();}
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('pagehide',()=>end('abandon'));
+  return {start,end,pause,ensure(extra={}){if(!active)start(extra);}};
+})();
+</script>
+<body><main><header><span>TAKUMI NEKO • MINI GAMES</span><h1>巧みなネコの<span>肉球ブロック</span></h1><p>そろえて、消して、ハイスコアを目指そう。</p></header><section class="game"><div class="board"><canvas id="board" width="300" height="600" aria-label="落ちものパズルの盤面"></canvas><div id="overlay"><h2 id="message">肉球ブロック</h2><p id="detail">横一列をそろえるとブロックが消えるよ！</p><button id="start">スタート</button></div></div><aside><div class="panel">スコア<strong id="score">0</strong><small>ベスト <span id="best">0</span></small></div><div class="panel stats"><span>レベル<strong id="level">1</strong></span><span>消した列<strong id="lines">0</strong></span></div><div class="panel">つぎのブロック<canvas id="next" width="120" height="100"></canvas></div><img id="cat" src="assets/cat0.png" alt="紫のヘッドセットをつけた巧みなネコ"><p id="speech" aria-live="polite">のんびり楽しもう！</p><button id="pause">一時停止</button><button id="retry">やり直す</button><button id="sound-toggle" aria-pressed="true">サウンド ON</button></aside></section><nav aria-label="ゲーム操作"><button data-action="left" aria-label="左に移動">◀</button><button data-action="right" aria-label="右に移動">▶</button><button data-action="rotate" aria-label="回転">↻</button><button data-action="down" aria-label="下に移動">▼</button><button data-action="drop" aria-label="一気に落とす">⏬</button></nav><footer>← → 移動 ／ ↑ 回転 ／ ↓ 落下 ／ Space 一気に落下 ／ P 一時停止<br>スマホは下のボタンで操作できます。<br>効果音：魔王魂</footer></main><script src="sound-data.js"></script><script src="sound.js"></script><script src="game.js"></script></body></html>
