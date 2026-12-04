@@ -1,6 +1,6 @@
 // Firebase接続設定
 export const firebaseConfig = {
-  apiKey: 'AIzaSyBLSuMruIuZZOfEOJ4I4XJVA2xWE5j-ThI',
+  apiKey: 'AIzaSyBlSuMruIuZZOfEOJ4I4XJVA2xWE5j-ThI',
   authDomain: 'takuminaneko.firebaseapp.com',
   projectId: 'takuminaneko',
   appId: '1:343921888385:web:b226d7b61eefa86de35180'
