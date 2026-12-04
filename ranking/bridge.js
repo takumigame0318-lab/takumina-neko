@@ -1,0 +1,1 @@
+(()=>{const url=new URL('game.js',document.currentScript.src);const ready=import(url);ready.catch(console.warn);let seq=0;window.TakuRanking={begin(board){const n=++seq;ready.then(m=>{if(n===seq)m.begin(board)}).catch(console.warn)},finish(score){const n=seq;ready.then(m=>{if(n===seq)m.finish(score)}).catch(console.warn)}};})();

@@ -244,6 +244,7 @@
     stopEffects(); // 前回のゲーム終了ジングルを止める
     resetGame();
     nekoAnalytics.start();
+    window.TakuRanking?.begin("coin-hunter");
     state = "playing";
     ui.overlay.classList.add("hidden");
     ui.pause.disabled = false;
@@ -277,6 +278,7 @@
     else playEffect("timeup");
     ui.pause.disabled = true;
     showOverlay("TIME UP!", `スコア ${score} 点！ ベスト ${best} 点！`, "▶ もう一度遊ぶ");
+    window.TakuRanking?.finish(score);
   }
 
   const random = (min, max) => min + Math.random() * (max - min);
@@ -513,11 +515,11 @@
     ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right",
     Space: "jump", ArrowUp: "jump", KeyW: "jump",
   };
-  window.addEventListener("keydown", event => {
+  window.addEventListener("keydown", event => {if(document.querySelector("#tk-result[open]"))return;
     const key = keymap[event.code];
     if (key) { event.preventDefault(); input[key] = true; }
   });
-  window.addEventListener("keyup", event => {
+  window.addEventListener("keyup", event => {if(document.querySelector("#tk-result[open]"))return;
     const key = keymap[event.code];
     if (key) { event.preventDefault(); input[key] = false; }
   });

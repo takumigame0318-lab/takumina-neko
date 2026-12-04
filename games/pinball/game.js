@@ -341,7 +341,9 @@
   }
   function hideOverlay() { el.overlay.classList.add('hidden'); }
 
+  let rankingStarted = false;
   function start() {
+    rankingStarted = false;
     nekoAnalytics.end("abandon");
     score = 0; remaining = 3; updateHud();
     state = 'ready'; ball = { x: LAUNCHER_CENTER_X, y: springBallY(0), vx: 0, vy: 0, r: RAD };
@@ -359,6 +361,7 @@
   function launch(power) {
     if (state !== 'ready') return;
     nekoAnalytics.ensure();
+    if (!rankingStarted) { rankingStarted = true; window.TakuRanking?.begin("pinball"); }
     lastLaunchCharge = clamp(power, 0, 1);
     charge = lastLaunchCharge; // メーターは発射時のパワーをしばらく表示
     launchPower = MIN_LAUNCH_SPEED + (MAX_LAUNCH_SPEED - MIN_LAUNCH_SPEED) * lastLaunchCharge;
@@ -388,6 +391,7 @@
       status(`GAME OVER！ スコア ${score.toLocaleString()} 点`);
       setCat(4, 'またチャレンジしてね！', 0);
       showOverlay('GAME OVER', `スコア ${score.toLocaleString()} 点！ もう一回遊ぼう！`, 'もう一度遊ぶ');
+      window.TakuRanking?.finish(score);
     } else {
       state = 'ready'; ball = { x: LAUNCHER_CENTER_X, y: springBallY(0), vx: 0, vy: 0, r: RAD };
       resetCharge();
@@ -684,8 +688,8 @@
       button.addEventListener(type, () => press(which,false));
     }
     // キーボードの Tab + Enter でも押せるようにする。
-    button.addEventListener('keydown', e => { if (e.code === 'Enter') press(which,true); });
-    button.addEventListener('keyup', e => { if (e.code === 'Enter') press(which,false); });
+    button.addEventListener('keydown', e => {if(document.querySelector("#tk-result[open]"))return; if (e.code === 'Enter') press(which,true); });
+    button.addEventListener('keyup', e => {if(document.querySelector("#tk-result[open]"))return; if (e.code === 'Enter') press(which,false); });
   }
   // ゲームのボタン／盤面を触れた瞬間にBGMの再生許可を得る。
   document.addEventListener('pointerdown', e => {
@@ -714,12 +718,12 @@
   }
   el.launch.addEventListener('pointercancel', cancelLaunchPointer);
   el.launch.addEventListener('lostpointercapture', cancelLaunchPointer);
-  el.launch.addEventListener('keydown', e => {
+  el.launch.addEventListener('keydown', e => {if(document.querySelector("#tk-result[open]"))return;
     if ((e.code === 'Enter' || e.code === 'NumpadEnter') && !e.repeat) {
       e.preventDefault(); beginCharge('enter-button');
     }
   });
-  el.launch.addEventListener('keyup', e => {
+  el.launch.addEventListener('keyup', e => {if(document.querySelector("#tk-result[open]"))return;
     if (e.code === 'Enter' || e.code === 'NumpadEnter') {
       e.preventDefault(); releaseCharge('enter-button');
     }
@@ -783,7 +787,7 @@
       if (e.target === panel || e.target.closest('[data-close-modal]')) closeMobilePanels();
     });
   }
-  window.addEventListener('keydown', e => {
+  window.addEventListener('keydown', e => {if(document.querySelector("#tk-result[open]"))return;
     if (e.key === 'Escape' && mobilePanels.some(panel => !panel.hidden)) { e.preventDefault(); closeMobilePanels(); }
   });
 
@@ -814,14 +818,14 @@
   window.addEventListener('orientationchange', fitMobileBoard, {passive:true});
   fitMobileBoard();
 
-  window.addEventListener('keydown', e => {
+  window.addEventListener('keydown', e => {if(document.querySelector("#tk-result[open]"))return;
     if (['ArrowLeft','ArrowRight','KeyA','KeyD','Space'].includes(e.code)) unlockBgm();
     if (['ArrowLeft','ArrowRight','KeyA','KeyD','Space'].includes(e.code)) e.preventDefault();
     if (['ArrowLeft','KeyA'].includes(e.code)) press('left',true);
     if (['ArrowRight','KeyD'].includes(e.code)) press('right',true);
     if (e.code === 'Space' && !e.repeat) beginCharge('space-key');
   });
-  window.addEventListener('keyup', e => {
+  window.addEventListener('keyup', e => {if(document.querySelector("#tk-result[open]"))return;
     if (['ArrowLeft','KeyA'].includes(e.code)) press('left',false);
     if (['ArrowRight','KeyD'].includes(e.code)) press('right',false);
     if (e.code === 'Space') { e.preventDefault(); releaseCharge('space-key'); }

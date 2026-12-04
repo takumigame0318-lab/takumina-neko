@@ -139,6 +139,7 @@
       const event = PyramidMaze.move(run, direction, now);
       if (!event) return;
       if (run.steps > 0) nekoAnalytics.ensure({difficulty:level.difficulty});
+      if (run.steps === 1) window.TakuRanking?.begin("pyramid-" + level.difficulty);
       audio.step(event);
       renderer.animateStep(event, now);
       updateRecord(now);
@@ -148,6 +149,7 @@
         setNotice("クリア！  " + time.textContent, "success");
         get("victory-time").textContent = time.textContent;
         victory.showModal();
+        window.TakuRanking?.finish(Math.round(PyramidMaze.timeMs(run, now)));
       } else if (event.chest === "locked") {
         setNotice("宝箱にはカギがかかっている。金のカギを探そう。", "normal", now + 2800);
       } else if (event.key) {
