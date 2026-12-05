@@ -777,6 +777,31 @@ html{scroll-padding-top:20px}.hero{padding:clamp(26px,4vh,48px) 0 28px}.hero-gri
   }
 }
 
+/* テロップの流れる速度 */
+.ticker-track {
+  animation-duration: 20s;
+}
+
+/* PC版 */
+@media (min-width: 601px) {
+  .ticker-track span {
+    font-size: 30px;
+    font-weight: 700;
+  }
+}
+
+/* スマホ版 */
+@media (max-width: 600px) {
+  .ticker-track span {
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+.ticker {
+  padding: 12px 0;
+}
+
 </style>
 <!-- SNS OGP START -->
 <meta property="og:title" content="巧みなネコ公式サイト">
