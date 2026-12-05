@@ -802,6 +802,46 @@ html{scroll-padding-top:20px}.hero{padding:clamp(26px,4vh,48px) 0 28px}.hero-gri
   padding: 12px 0;
 }
 
+/* スマホ版：コンテンツ一覧のアイコン・文字調整 */
+@media (max-width: 600px) {
+
+  /* アイコンの表示枠 */
+  #channels .support-card .card-icon {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+  }
+
+  /* アイコン本体 */
+  #channels .support-card .card-icon > svg,
+  #channels .support-card .card-icon > img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  /* リンク名の改行防止 */
+  #channels .support-card .card-name {
+    font-size: 12px;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  /* ボタン内部の余白 */
+  #channels .support-group .support-card .card-in {
+    padding: 8px;
+    gap: 6px;
+    min-height: 48px;
+  }
+
+  /* 右側の矢印 */
+  #channels .support-card .card-go svg {
+    width: 10px;
+    height: 10px;
+  }
+}
+
 </style>
 <!-- SNS OGP START -->
 <meta property="og:title" content="巧みなネコ公式サイト">
