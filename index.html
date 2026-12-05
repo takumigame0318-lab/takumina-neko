@@ -715,6 +715,48 @@ html{scroll-padding-top:20px}.hero{padding:clamp(26px,4vh,48px) 0 28px}.hero-gri
     padding: 10px 16px;
   }
 }
+
+/* コンテンツ一覧の配置修正 */
+@media (min-width: 851px) {
+  #channels .support-group {
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 18px;
+    row-gap: 12px;
+  }
+
+  #channels .support-group h3 {
+    grid-column: 1;
+    grid-row: 1;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  #channels .support-group p {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #channels .support-group .support-items {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 850px) {
+  #channels .support-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #channels .support-group h3,
+  #channels .support-group p,
+  #channels .support-group .support-items {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
 </style>
 <!-- SNS OGP START -->
 <meta property="og:title" content="巧みなネコ公式サイト">
