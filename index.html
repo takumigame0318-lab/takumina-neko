@@ -661,6 +661,46 @@ html{scroll-padding-top:20px}.hero{padding:clamp(26px,4vh,48px) 0 28px}.hero-gri
     </div>
   </div>
 </header>
+<!-- ================= プロフィール ================= -->
+<section class="sec" id="status">
+  <div class="wrap">
+    <p class="eyebrow rise">Status</p>
+    <h2 class="rise">プロフィール</h2>
+    
+
+    <div class="panel rise">
+      <span class="br b1"></span><span class="br b2"></span><span class="br b3"></span><span class="br b4"></span>
+      <div class="status-grid">
+
+        <div>
+          <!-- プロフィール画像：差し替えるときは、下の img の src を「cat.png」などに変えてください -->
+          <div class="photo-frame">
+            <img src="./images/profile.jpg" alt="巧みなネコ プロフィール画像" width="760" height="950">
+          </div>
+          <p class="photo-cap">Character / 巧みなネコ</p>
+        </div>
+
+        <div>
+          <p class="profile-text">
+            ゲームとパソコンが大好きな黒猫ゲーマー。<br>ゲーム配信やプログラミング、ものづくりに挑戦中。<br>のんびりマイペースに活動しています。<br>ゲーム好きな方や配信者さんと仲良くなれたらうれしいです。<br>よろしくお願いします！
+          </p>
+          <dl class="spec">
+            <dt>NAME ／ 名前</dt>
+            <dd>巧みなネコ（たくみなねこ）</dd>
+            <dt>BIRTHDAY ／ 誕生日</dt>
+            <dd>3月18日</dd>
+            <dt>HOBBY ／ 趣味</dt>
+            <dd>ゲーム、料理、お昼寝</dd>
+            <dt>SKILL ／ 特技</dt>
+            <dd>どんなゲームでもコツをつかむこと！</dd>
+          </dl>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec portal-section" id="games" aria-labelledby="games-heading"><div class="wrap portal-frame"><p class="eyebrow">Games &amp; Ranking</p><h2 id="games-heading">🎮 ゲーム＆ランキング</h2><p class="portal-intro">オリジナルゲームで遊んで、ハイスコアに挑戦しよう！</p><div class="portal-games"><article class="portal-game"><a aria-label="コインハンターをプレイする" class="game-banner" href="./games/coin-hunter/index.html" onclick="gtag('event','game_click',{game_name:'coin_hunter'})" rel="noopener" target="_blank">
 <img alt="Coin Hunterのゲームバナー" decoding="async" height="682" loading="lazy" src="./images/coin-hunter.webp" width="2048"/>
 </a><div class="portal-body"><h3>Coin Hunter</h3><p>コイン・魚・ネコ缶を集めよう！</p><div class="top-box"><div class="top-line"><span>トップスコア</span><strong data-best="coin-hunter">未取得</strong></div></div><div class="game-actions"><a class="portal-btn primary" href="./games/coin-hunter/index.html" target="_blank" rel="noopener" onclick="gtag('event','game_click',{game_name:'coin_hunter'})">▶ プレイ</a><a class="portal-btn" href="./ranking/index.html?board=coin-hunter" onclick="window.gtag?.('event','ranking_view',{game_name:'coin-hunter'})">🏆 ランキング</a></div></div></article><article class="portal-game"><a aria-label="ピラミッドの冒険をプレイする" class="game-banner" href="./games/pyramid-maze/index.html?v=20261129" onclick="gtag('event','game_click',{game_name:'pyramid_maze'})" rel="noopener" target="_blank">
@@ -670,7 +710,7 @@ html{scroll-padding-top:20px}.hero{padding:clamp(26px,4vh,48px) 0 28px}.hero-gri
 </a><div class="portal-body"><h3>ネコピンボール</h3><p>ボールを弾いて高得点を狙おう！</p><div class="top-box"><div class="top-line"><span>トップスコア</span><strong data-best="pinball">未取得</strong></div></div><div class="game-actions"><a class="portal-btn primary" href="./games/pinball/index.html" target="_blank" rel="noopener" onclick="gtag('event','game_click',{game_name:'pinball'})">▶ プレイ</a><a class="portal-btn" href="./ranking/index.html?board=pinball" onclick="window.gtag?.('event','ranking_view',{game_name:'pinball'})">🏆 ランキング</a></div></div></article><article class="portal-game"><a aria-label="肉球ブロックをプレイする" class="game-banner" href="./games/paw-block/index.html" onclick="gtag('event','game_click',{game_name:'paw_block'})" rel="noopener" target="_blank">
 <img alt="肉球ブロックパズルのゲームバナー" decoding="async" height="682" loading="lazy" src="./images/paw-block.webp" width="2048"/>
 </a><div class="portal-body"><h3>肉球ブロックパズル</h3><p>ブロックをそろえて消そう！</p><div class="top-box"><div class="top-line"><span>トップスコア</span><strong data-best="paw-block">未取得</strong></div></div><div class="game-actions"><a class="portal-btn primary" href="./games/paw-block/index.html" target="_blank" rel="noopener" onclick="gtag('event','game_click',{game_name:'paw_block'})">▶ プレイ</a><a class="portal-btn" href="./ranking/index.html?board=paw-block" onclick="window.gtag?.('event','ranking_view',{game_name:'paw-block'})">🏆 ランキング</a></div></div></article></div><div class="portal-footer" id="ranking"><a class="portal-btn" href="./ranking/index.html" onclick="window.gtag?.('event','ranking_view')">🏆 すべてのランキングを見る</a><button class="portal-btn" id="refresh-top" type="button">トップ記録を更新</button><span id="top-status" role="status">トップ記録は表示時に取得します。</span></div></div></section>
-<section class="sec portal-section" id="channels" aria-labelledby="support-heading"><div class="wrap portal-frame"><p class="eyebrow">Support Links</p><h2 id="support-heading">♡ 応援リンク</h2><div class="support-grid"><article class="support-group"><h3>SNS</h3><p>配信・投稿・制作記録をチェック！</p><div class="support-items"><a class="card support-card" href="https://www.youtube.com/channel/UCbFbz0P_iW5wBgJnl7bMf6Q?sub_confirmation=1" onclick="gtag('event','youtube_click')" rel="noopener noreferrer" target="_blank">
+<section class="sec portal-section" id="channels" aria-labelledby="support-heading"><div class="wrap portal-frame"><p class="eyebrow">Contents</p><h2 id="support-heading">コンテンツ一覧</h2><div class="support-grid"><article class="support-group"><h3>SNS</h3><p>配信・投稿・制作記録をチェック！</p><div class="support-items"><a class="card support-card" href="https://www.youtube.com/channel/UCbFbz0P_iW5wBgJnl7bMf6Q?sub_confirmation=1" onclick="gtag('event','youtube_click')" rel="noopener noreferrer" target="_blank">
 
 <span class="card-in">
 <span aria-hidden="true" class="card-icon ci-yt"><svg aria-hidden="true" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
@@ -774,45 +814,7 @@ html{scroll-padding-top:20px}.hero{padding:clamp(26px,4vh,48px) 0 28px}.hero-gri
   </div>
 </div>
 
-<!-- ================= プロフィール ================= -->
-<section class="sec" id="status">
-  <div class="wrap">
-    <p class="eyebrow rise">Status</p>
-    <h2 class="rise">プロフィール</h2>
-    
 
-    <div class="panel rise">
-      <span class="br b1"></span><span class="br b2"></span><span class="br b3"></span><span class="br b4"></span>
-      <div class="status-grid">
-
-        <div>
-          <!-- プロフィール画像：差し替えるときは、下の img の src を「cat.png」などに変えてください -->
-          <div class="photo-frame">
-            <img src="./images/profile.jpg" alt="巧みなネコ プロフィール画像" width="760" height="950">
-          </div>
-          <p class="photo-cap">Character / 巧みなネコ</p>
-        </div>
-
-        <div>
-          <p class="profile-text">
-            ゲームとパソコンが大好きな黒猫ゲーマー。<br>ゲーム配信やプログラミング、ものづくりに挑戦中。<br>のんびりマイペースに活動しています。<br>ゲーム好きな方や配信者さんと仲良くなれたらうれしいです。<br>よろしくお願いします！
-          </p>
-          <dl class="spec">
-            <dt>NAME ／ 名前</dt>
-            <dd>巧みなネコ（たくみなねこ）</dd>
-            <dt>BIRTHDAY ／ 誕生日</dt>
-            <dd>3月18日</dd>
-            <dt>HOBBY ／ 趣味</dt>
-            <dd>ゲーム、料理、お昼寝</dd>
-            <dt>SKILL ／ 特技</dt>
-            <dd>どんなゲームでもコツをつかむこと！</dd>
-          </dl>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ================= GAME CORNER ================= -->
 
