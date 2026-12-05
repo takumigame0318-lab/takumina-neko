@@ -682,6 +682,19 @@ html{scroll-padding-top:20px}.hero{padding:clamp(26px,4vh,48px) 0 28px}.hero-gri
   #channels .support-card .card-icon img{width:40px;height:40px}
   #channels .support-card .card-name{font-size:13px}
 }
+
+/* PCの説明文拡大・全リンクのアイコン寸法統一 */
+@media (min-width: 601px) {
+  #games .portal-body p { font-size:18px; line-height:1.8; }
+  #games .portal-intro, #channels .support-group p { font-size:16px; line-height:1.8; }
+}
+#channels .support-card .card-icon { display:flex; align-items:center; justify-content:center; padding:0; }
+#channels .support-card .card-icon > svg,
+#channels .support-card .card-icon > img { display:block; width:48px; height:48px; flex:none; object-fit:contain; }
+@media (max-width:600px) {
+  #channels .support-card .card-icon > svg,
+  #channels .support-card .card-icon > img { width:40px; height:40px; }
+}
 </style>
 <!-- SNS OGP START -->
 <meta property="og:title" content="巧みなネコ公式サイト">
