@@ -652,6 +652,36 @@ html{scroll-padding-top:20px}.hero{padding:clamp(26px,4vh,48px) 0 28px}.hero-gri
 .support-group .support-card .card-in{min-height:44px}
 }
 
+
+/* バナー中心の縦型ゲーム一覧 */
+#games .portal-games{grid-template-columns:minmax(0,1fr);gap:18px}
+#games .portal-game{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+#games .game-banner{display:block;width:100%;border-radius:0;overflow:hidden}
+#games .game-banner img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;transition:filter .18s ease}
+#games .game-banner:hover img{filter:brightness(1.12)}
+#games .game-banner:focus-visible{outline:3px solid #d7b4ff;outline-offset:-4px}
+#games .portal-body{display:block;padding:12px 16px;text-align:center}
+#games .portal-body p{font-size:clamp(13px,1.4vw,16px);line-height:1.6;margin:0}
+#games .portal-footer{justify-content:center}
+@media(max-width:600px){#games .portal-games{gap:12px}#games .portal-body{padding:9px 10px}}
+
+/* コンテンツ一覧：リンクアイコンを拡大 */
+#channels .support-group .support-card .card-in{min-height:68px;padding:10px 12px;gap:12px}
+#channels .support-card .card-icon{width:48px;height:48px;flex:0 0 48px}
+#channels .support-card .card-icon svg{width:40px;height:40px}
+#channels .support-card .card-icon img{width:48px;height:48px;object-fit:contain}
+#channels .support-card .card-name{font-size:14px;line-height:1.4}
+#channels .support-card .card-go{flex:none}
+#channels .support-card .card-go svg{width:14px;height:14px}
+#channels .support-group .support-items{gap:10px}
+@media(max-width:600px){
+  #channels .support-group .support-card{flex:1 1 140px}
+  #channels .support-group .support-card .card-in{min-height:60px;padding:8px;gap:8px}
+  #channels .support-card .card-icon{width:40px;height:40px;flex-basis:40px}
+  #channels .support-card .card-icon svg{width:34px;height:34px}
+  #channels .support-card .card-icon img{width:40px;height:40px}
+  #channels .support-card .card-name{font-size:13px}
+}
 </style>
 <!-- SNS OGP START -->
 <meta property="og:title" content="巧みなネコ公式サイト">
@@ -743,15 +773,15 @@ html{scroll-padding-top:20px}.hero{padding:clamp(26px,4vh,48px) 0 28px}.hero-gri
   </div>
 </section>
 
-<section class="sec portal-section" id="games" aria-labelledby="games-heading"><div class="wrap portal-frame"><p class="eyebrow">Games &amp; Ranking</p><h2 id="games-heading">🎮 ゲーム＆ランキング</h2><p class="portal-intro">オリジナルゲームで遊んで、ハイスコアに挑戦しよう！</p><div class="portal-games"><article class="portal-game"><a aria-label="コインハンターをプレイする" class="game-banner" href="./games/coin-hunter/index.html" onclick="gtag('event','game_click',{game_name:'coin_hunter'})" rel="noopener" target="_blank">
+<section class="sec portal-section" id="games" aria-labelledby="games-heading"><div class="wrap portal-frame"><p class="eyebrow">Games &amp; Ranking</p><h2 id="games-heading">🎮 ゲーム＆ランキング</h2><p class="portal-intro">バナーをクリックしてゲームで遊ぼう！</p><div class="portal-games"><article class="portal-game"><a aria-label="コインハンターをプレイする" class="game-banner" href="./games/coin-hunter/index.html" onclick="gtag('event','game_click',{game_name:'coin_hunter'})" rel="noopener" target="_blank">
 <img alt="Coin Hunterのゲームバナー" decoding="async" height="682" loading="lazy" src="./images/coin-hunter.webp" width="2048"/>
-</a><div class="portal-body"><h3>Coin Hunter</h3><p>コイン・魚・ネコ缶を集めよう！</p><div class="top-box"><div class="top-line"><span>トップスコア</span><strong data-best="coin-hunter">未取得</strong></div></div><div class="game-actions"><a class="portal-btn primary" href="./games/coin-hunter/index.html" target="_blank" rel="noopener" onclick="gtag('event','game_click',{game_name:'coin_hunter'})">▶ プレイ</a><a class="portal-btn" href="./ranking/index.html?board=coin-hunter" onclick="window.gtag?.('event','ranking_view',{game_name:'coin-hunter'})">🏆 ランキング</a></div></div></article><article class="portal-game"><a aria-label="ピラミッドの冒険をプレイする" class="game-banner" href="./games/pyramid-maze/index.html?v=20261129" onclick="gtag('event','game_click',{game_name:'pyramid_maze'})" rel="noopener" target="_blank">
+</a><div class="portal-body"><p>コイン・魚・ネコ缶を集めよう！</p></div></article><article class="portal-game"><a aria-label="ピラミッドの冒険をプレイする" class="game-banner" href="./games/pyramid-maze/index.html?v=20261129" onclick="gtag('event','game_click',{game_name:'pyramid_maze'})" rel="noopener" target="_blank">
 <img alt="ピラミッドの冒険のゲームバナー" decoding="async" height="682" loading="lazy" src="./images/pyramid-maze.webp" width="2048"/>
-</a><div class="portal-body"><h3>ピラミッドの冒険</h3><p>鍵を見つけて宝箱を目指そう！</p><div class="top-box"><div class="top-line"><span>やさしい</span><strong data-best="pyramid-easy">未取得</strong></div><div class="top-line"><span>ふつう</span><strong data-best="pyramid-normal">未取得</strong></div><div class="top-line"><span>むずかしい</span><strong data-best="pyramid-hard">未取得</strong></div></div><div class="game-actions"><a class="portal-btn primary" href="./games/pyramid-maze/index.html?v=20261129" target="_blank" rel="noopener" onclick="gtag('event','game_click',{game_name:'pyramid_maze'})">▶ プレイ</a><a class="portal-btn" href="./ranking/index.html?board=pyramid-easy" onclick="window.gtag?.('event','ranking_view',{game_name:'pyramid-easy'})">やさしい</a><a class="portal-btn" href="./ranking/index.html?board=pyramid-normal" onclick="window.gtag?.('event','ranking_view',{game_name:'pyramid-normal'})">ふつう</a><a class="portal-btn" href="./ranking/index.html?board=pyramid-hard" onclick="window.gtag?.('event','ranking_view',{game_name:'pyramid-hard'})">むずかしい</a></div></div></article><article class="portal-game"><a aria-label="ピンボールをプレイする" class="game-banner" href="./games/pinball/index.html" onclick="gtag('event','game_click',{game_name:'pinball'})" rel="noopener" target="_blank">
+</a><div class="portal-body"><p>鍵を見つけて宝箱を目指そう！</p></div></article><article class="portal-game"><a aria-label="ピンボールをプレイする" class="game-banner" href="./games/pinball/index.html" onclick="gtag('event','game_click',{game_name:'pinball'})" rel="noopener" target="_blank">
 <img alt="ネコピンボールのゲームバナー" decoding="async" height="682" loading="lazy" src="./images/pinball.webp" width="2048"/>
-</a><div class="portal-body"><h3>ネコピンボール</h3><p>ボールを弾いて高得点を狙おう！</p><div class="top-box"><div class="top-line"><span>トップスコア</span><strong data-best="pinball">未取得</strong></div></div><div class="game-actions"><a class="portal-btn primary" href="./games/pinball/index.html" target="_blank" rel="noopener" onclick="gtag('event','game_click',{game_name:'pinball'})">▶ プレイ</a><a class="portal-btn" href="./ranking/index.html?board=pinball" onclick="window.gtag?.('event','ranking_view',{game_name:'pinball'})">🏆 ランキング</a></div></div></article><article class="portal-game"><a aria-label="肉球ブロックをプレイする" class="game-banner" href="./games/paw-block/index.html" onclick="gtag('event','game_click',{game_name:'paw_block'})" rel="noopener" target="_blank">
+</a><div class="portal-body"><p>ボールを弾いて高得点を狙おう！</p></div></article><article class="portal-game"><a aria-label="肉球ブロックをプレイする" class="game-banner" href="./games/paw-block/index.html" onclick="gtag('event','game_click',{game_name:'paw_block'})" rel="noopener" target="_blank">
 <img alt="肉球ブロックパズルのゲームバナー" decoding="async" height="682" loading="lazy" src="./images/paw-block.webp" width="2048"/>
-</a><div class="portal-body"><h3>肉球ブロックパズル</h3><p>ブロックをそろえて消そう！</p><div class="top-box"><div class="top-line"><span>トップスコア</span><strong data-best="paw-block">未取得</strong></div></div><div class="game-actions"><a class="portal-btn primary" href="./games/paw-block/index.html" target="_blank" rel="noopener" onclick="gtag('event','game_click',{game_name:'paw_block'})">▶ プレイ</a><a class="portal-btn" href="./ranking/index.html?board=paw-block" onclick="window.gtag?.('event','ranking_view',{game_name:'paw-block'})">🏆 ランキング</a></div></div></article></div><div class="portal-footer" id="ranking"><a class="portal-btn" href="./ranking/index.html" onclick="window.gtag?.('event','ranking_view')">🏆 すべてのランキングを見る</a><button class="portal-btn" id="refresh-top" type="button">トップ記録を更新</button><span id="top-status" role="status">トップ記録は表示時に取得します。</span></div></div></section>
+</a><div class="portal-body"><p>ブロックをそろえて消そう！</p></div></article></div><div class="portal-footer" id="ranking"><a class="portal-btn" href="./ranking/index.html" onclick="window.gtag?.('event','ranking_view')">🏆 すべてのランキングを見る</a></div></div></section>
 <section class="sec portal-section" id="channels" aria-labelledby="support-heading"><div class="wrap portal-frame"><p class="eyebrow">Contents</p><h2 id="support-heading">コンテンツ一覧</h2><div class="support-grid"><article class="support-group"><h3>SNS</h3><p>配信・投稿・制作記録をチェック！</p><div class="support-items"><a class="card support-card" href="https://www.youtube.com/channel/UCbFbz0P_iW5wBgJnl7bMf6Q?sub_confirmation=1" onclick="gtag('event','youtube_click')" rel="noopener noreferrer" target="_blank">
 
 <span class="card-in">
@@ -987,6 +1017,6 @@ document.querySelectorAll('a[href="#"]').forEach(function (a) {
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="./home-ranking.js"></script>
+
 </body>
 </html>
