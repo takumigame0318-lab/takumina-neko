@@ -610,6 +610,48 @@ h1{
 /* Game & Ranking / Support Links */
 html{scroll-padding-top:20px}.hero{padding:clamp(26px,4vh,48px) 0 28px}.hero-grid{align-items:center}.portrait{margin-bottom:0}.portal-section{padding:0 0 24px;border:0}.portal-frame{padding:clamp(14px,2vw,26px);border:1px solid var(--neon);border-radius:18px;background:linear-gradient(145deg,rgba(28,16,55,.91),rgba(10,7,22,.92));box-shadow:0 0 24px rgba(169,112,255,.18),inset 0 0 18px rgba(124,58,237,.13)}.portal-frame h2{font-size:clamp(23px,3vw,34px);margin:0 0 8px}.portal-frame .eyebrow{margin-bottom:6px}.portal-intro{margin:0 0 16px;font-size:14px}.portal-games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.portal-game{min-width:0;display:flex;flex-direction:column;overflow:hidden;background:#140d29;border:1px solid var(--line-2);border-radius:12px}.game-banner{display:block}.game-banner img{width:100%;height:auto;aspect-ratio:2048/682;object-fit:contain}.portal-body{padding:12px;display:flex;flex-direction:column;flex:1;gap:8px}.portal-body h3,.support-group h3{color:var(--frost);font-size:17px;line-height:1.4;margin:0}.portal-body p,.support-group p{font-size:12px;line-height:1.65;margin:0}.top-box{border:1px solid var(--line-2);border-radius:7px;padding:6px 8px;margin-top:auto;min-width:0}.top-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;line-height:1.8}.top-line strong{color:#ffda80;text-align:right;overflow-wrap:anywhere;font-size:12px}.game-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.portal-btn{display:flex;align-items:center;justify-content:center;min-height:40px;padding:6px 8px;border:1px solid var(--neon);border-radius:7px;background:#251740;color:var(--frost);font:700 12px/1.4 var(--jp);text-align:center;cursor:pointer}.portal-btn.primary{background:linear-gradient(115deg,#7c3aed,#b52ad8)}.portal-btn:hover{border-color:#f1baff;background:#4a267a}.portal-footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.portal-footer span{font-size:12px}.support-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;margin-top:14px}.support-group{min-width:0;background:#170f2c;border:1px solid var(--line-2);border-radius:12px;padding:12px}.support-group h3{border-bottom:1px solid var(--line-2);padding:0 0 8px;margin-bottom:8px}.support-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.support-group:last-child .support-items{grid-template-columns:1fr}.support-card{border-radius:7px}.support-card .card-in{display:flex;align-items:center;padding:7px;gap:6px}.support-card .card-icon{width:24px;height:24px;border:0;background:none}.support-card .card-icon svg{width:18px;height:18px}.support-card .card-icon img{width:24px;height:24px;object-fit:contain}.support-card .card-name{font-size:12px;letter-spacing:0;overflow-wrap:anywhere}.support-card .card-go{margin-left:auto;display:block}.support-card .card-go svg{width:12px;height:12px}.support-card .card-body{min-width:0}.support-card .ci-yt{color:#ff4141}.support-card .ci-line{color:#35dc73}.support-card .ci-x{color:white}.support-card .ci-ig{color:#f386c6}.support-card .ci-amz{color:#ffbf6b}
 @media(max-width:1000px){.portal-games{grid-template-columns:repeat(2,minmax(0,1fr))}.support-grid{grid-template-columns:1fr 1fr}.support-group:last-child{grid-column:1/-1}}@media(max-width:560px){.portal-games,.support-grid{grid-template-columns:1fr}.support-group:last-child{grid-column:auto}.portal-footer{align-items:stretch}.portal-footer .portal-btn{flex:1}.portal-footer span{width:100%}.hero-grid>h1{font-size:clamp(38px,12vw,70px)}.support-card .card-name{font-size:13px}}
+
+/* 縦型ゲーム＆ランキング / コンテンツ一覧 */
+.portal-games,.support-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.portal-game{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);align-items:center;padding:10px;gap:14px}
+.portal-game .game-banner{min-width:0;overflow:hidden;border-radius:8px}
+.portal-game .game-banner img{width:100%;height:auto;object-fit:contain}
+.portal-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(108px,.8fr);grid-template-rows:auto auto;align-items:center;padding:0;gap:5px 12px;min-width:0}
+.portal-body h3{grid-column:1;grid-row:1;align-self:end;overflow-wrap:anywhere}
+.portal-body p{grid-column:1;grid-row:2;align-self:start;overflow-wrap:anywhere}
+.portal-body .top-box{grid-column:2;grid-row:1/3;margin:0;padding:8px;align-self:center}
+.portal-body .top-line{flex-wrap:wrap;gap:2px 6px}
+.portal-body .top-line strong{margin-left:auto}
+.portal-body .game-actions{grid-column:3;grid-row:1/3;grid-template-columns:minmax(0,1fr);align-self:center}
+.portal-body .portal-btn{min-height:36px}
+.support-group{display:grid;grid-template-columns:minmax(135px, .8fr) minmax(130px, 1fr) minmax(0,2.6fr);align-items:center;gap:12px;padding:14px}
+.support-group:last-child{grid-column:auto}
+.support-group h3{margin:0;padding:0 12px 0 0;border-bottom:0;border-right:1px solid var(--line-2);overflow-wrap:anywhere}
+.support-group .support-items{display:flex;flex-wrap:wrap;gap:7px;margin:0;min-width:0}
+.support-group .support-card{flex:0 1 auto;max-width:100%;min-width:0}
+.support-group .support-card .card-in{min-height:40px}
+@media(max-width:950px){
+.portal-game{grid-template-columns:minmax(0,36%) minmax(0,1fr)}
+.portal-body{grid-template-columns:minmax(0,1fr) minmax(105px,.7fr);grid-template-rows:auto auto auto}
+.portal-body .top-box{grid-column:1;grid-row:3}
+.portal-body .game-actions{grid-column:2;grid-row:1/4}
+.support-group{grid-template-columns:minmax(130px,1fr) minmax(0,2.5fr)}
+.support-group h3{grid-column:1;grid-row:1;border:0;padding:0}
+.support-group p{grid-column:1;grid-row:2}
+.support-group .support-items{grid-column:2;grid-row:1/3}
+}
+@media(max-width:600px){
+.portal-game{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px}
+.portal-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:8px}
+.portal-body h3,.portal-body p,.portal-body .top-box,.portal-body .game-actions{grid-column:1;grid-row:auto}
+.portal-body .game-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.portal-body .portal-btn{min-height:44px}
+.support-group{grid-template-columns:minmax(0,1fr);gap:8px}
+.support-group h3,.support-group p,.support-group .support-items{grid-column:1;grid-row:auto}
+.support-group .support-card{flex:1 1 125px}
+.support-group .support-card .card-in{min-height:44px}
+}
+
 </style>
 <!-- SNS OGP START -->
 <meta property="og:title" content="巧みなネコ公式サイト">
